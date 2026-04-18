@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Still Thinking? Let's Talk About That — Ketki K. Lakdawala</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d1a2e;
+    --surface: #111f38;
+    --surface2: #162540;
+    --navy: #1e3a8a;
+    --navy-light: #2d4fa3;
+    --amber: #f59e0b;
+    --amber-dim: #d97706;
+    --amber-muted: rgba(245,158,11,0.1);
+    --amber-border: rgba(245,158,11,0.25);
+    --navy-muted: rgba(30,58,138,0.35);
+    --navy-border: rgba(30,58,138,0.5);
+    --text: #dce8f5;
+    --text-muted: #6080a8;
+    --border: #1a2f50;
+    --white: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.75;
+    overflow-x: hidden;
+  }
+
+  .container {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ── Hero ── */
+  .hero {
+    padding: 80px 0 56px;
+    text-align: center;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .hero-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 20px;
+    font-weight: 500;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3rem);
+    line-height: 1.2;
+    margin-bottom: 18px;
+    color: var(--white);
+  }
+
+  .hero h1 em { font-style: italic; color: var(--amber); }
+
+  .hero-sub {
+    font-size: 1rem;
+    color: var(--text-muted);
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  /* ── Personal note ── */
+  .personal-note {
+    background: var(--surface);
+    border-left: 3px solid var(--amber);
+    padding: 28px 32px;
+    border-radius: 0 12px 12px 0;
+    margin-bottom: 60px;
+    animation: fadeUp 0.8s 0.15s ease both;
+  }
+
+  .personal-note p {
+    font-size: 0.97rem;
+    color: var(--text);
+    margin-bottom: 12px;
+  }
+
+  .personal-note p:last-child { margin-bottom: 0; }
+
+  .personal-note .sig {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: var(--amber);
+    font-size: 1.1rem;
+    margin-top: 16px;
+    display: block;
+  }
+
+  /* ── Section labels ── */
+  .section-label {
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--amber);
+    font-weight: 500;
+    margin-bottom: 8px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    margin-bottom: 32px;
+    line-height: 1.3;
+    color: var(--white);
+  }
+
+  /* ── Objection cards ── */
+  .objections {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-bottom: 64px;
+    animation: fadeUp 0.8s 0.25s ease both;
+  }
+
+  .objection-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: border-color 0.3s, box-shadow 0.3s;
+  }
+
+  .objection-card:hover {
+    border-color: var(--amber-border);
+    box-shadow: 0 0 40px rgba(245,158,11,0.06);
+  }
+
+  .objection-header {
+    background: var(--surface2);
+    padding: 20px 28px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .objection-icon { font-size: 1.1rem; flex-shrink: 0; margin-top: 3px; }
+
+  .objection-q {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.02rem;
+    color: #c8d8f0;
+    line-height: 1.45;
+  }
+
+  .objection-body { padding: 24px 28px; }
+
+  .objection-body p {
+    font-size: 0.96rem;
+    color: #8aabcc;
+    margin-bottom: 14px;
+    line-height: 1.78;
+  }
+
+  .objection-body p:last-child { margin-bottom: 0; }
+
+  .highlight-box {
+    background: var(--amber-muted);
+    border: 1px solid var(--amber-border);
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin: 16px 0;
+    font-size: 0.94rem;
+    color: var(--text);
+    line-height: 1.65;
+  }
+
+  .highlight-box strong { color: var(--amber); font-weight: 500; }
+
+  /* ── Math table ── */
+  .math-row {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 16px 0;
+  }
+
+  .math-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 16px;
+    background: var(--surface2);
+    border-radius: 8px;
+    font-size: 0.9rem;
+    border: 1px solid var(--border);
+  }
+
+  .math-item .label { color: var(--text-muted); }
+  .math-item .value { font-weight: 500; color: var(--text); }
+
+  .math-item.total { background: var(--amber); border-color: var(--amber); }
+  .math-item.total .label,
+  .math-item.total .value { color: #0d1a2e; font-weight: 600; }
+
+  /* ── Testimonial ── */
+  .testimonial-section {
+    margin-bottom: 64px;
+    animation: fadeUp 0.8s 0.35s ease both;
+  }
+
+  .testimonial-card {
+    background: var(--navy);
+    border: 1px solid var(--amber-border);
+    border-radius: 16px;
+    padding: 36px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .testimonial-card::before {
+    content: '"';
+    position: absolute;
+    top: -10px;
+    left: 24px;
+    font-family: 'Playfair Display', serif;
+    font-size: 120px;
+    color: var(--amber);
+    opacity: 0.12;
+    line-height: 1;
+  }
+
+  .testimonial-text {
+    font-size: 0.97rem;
+    line-height: 1.82;
+    color: #b8cce0;
+    margin-bottom: 24px;
+    position: relative;
+  }
+
+  .testimonial-text strong { color: var(--amber); font-weight: 500; }
+
+  .testimonial-meta { display: flex; align-items: center; gap: 12px; }
+
+  .testimonial-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--amber);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    color: #0d1a2e;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .testimonial-name { font-size: 0.85rem; color: #6080a8; }
+  .testimonial-name strong { color: #b8cce0; display: block; font-weight: 500; margin-bottom: 1px; }
+  .rating { margin-left: auto; color: var(--amber); font-size: 0.9rem; letter-spacing: 2px; }
+
+  /* ── Deliverables ── */
+  .what-you-get {
+    margin-bottom: 64px;
+    animation: fadeUp 0.8s 0.45s ease both;
+  }
+
+  .deliverables {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  @media (max-width: 480px) { .deliverables { grid-template-columns: 1fr; } }
+
+  .deliverable-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    transition: border-color 0.3s;
+  }
+
+  .deliverable-item:hover { border-color: var(--amber-border); }
+
+  .deliverable-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: var(--amber-muted);
+    border: 1px solid var(--amber-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+
+  .deliverable-text { font-size: 0.87rem; color: #6a90b0; line-height: 1.5; }
+  .deliverable-text strong { display: block; color: var(--text); font-weight: 500; margin-bottom: 3px; font-size: 0.9rem; }
+
+  /* ── CTA ── */
+  .cta-section {
+    background: var(--navy);
+    border: 1px solid rgba(245,158,11,0.3);
+    border-radius: 24px;
+    padding: 52px 40px;
+    text-align: center;
+    margin-bottom: 48px;
+    animation: fadeUp 0.8s 0.55s ease both;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-section::before {
+    content: '';
+    position: absolute;
+    top: -80px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 320px;
+    height: 320px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(245,158,11,0.08), transparent 70%);
+    pointer-events: none;
+  }
+
+  .cta-eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 14px;
+    font-weight: 500;
+    position: relative;
+  }
+
+  .spots-badge {
+    display: inline-block;
+    background: var(--amber-muted);
+    border: 1px solid var(--amber-border);
+    color: var(--amber);
+    font-size: 0.8rem;
+    padding: 6px 16px;
+    border-radius: 100px;
+    margin-bottom: 22px;
+    letter-spacing: 0.04em;
+    position: relative;
+  }
+
+  .cta-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.5rem, 4vw, 2.1rem);
+    color: var(--white);
+    margin-bottom: 10px;
+    line-height: 1.3;
+    position: relative;
+  }
+
+  .cta-section h2 em { font-style: italic; color: var(--amber); }
+
+  .cta-sub {
+    color: #6a90b8;
+    font-size: 0.94rem;
+    margin-bottom: 30px;
+    position: relative;
+  }
+
+  .cta-btn {
+    display: inline-block;
+    background: var(--amber);
+    color: #0d1a2e;
+    padding: 16px 48px;
+    border-radius: 100px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 1rem;
+    letter-spacing: 0.02em;
+    transition: all 0.3s ease;
+    position: relative;
+  }
+
+  .cta-btn:hover {
+    background: #fbbf24;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(245,158,11,0.3);
+  }
+
+  .cta-note { margin-top: 18px; color: #4a6888; font-size: 0.82rem; position: relative; }
+  .cta-note a { color: var(--amber); text-decoration: none; }
+
+  /* ── Footer ── */
+  footer {
+    text-align: center;
+    padding: 28px 0 48px;
+    color: var(--text-muted);
+    font-size: 0.82rem;
+    border-top: 1px solid var(--border);
+  }
+
+  footer a { color: var(--amber); text-decoration: none; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(22px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Hero -->
+  <div class="hero">
+    <p class="hero-eyebrow">A note for you — before you decide</p>
+    <h1>Still thinking about<br>the session? <em>Good.</em></h1>
+    <p class="hero-sub">It means you're serious. Let me answer every question sitting in your head right now.</p>
+  </div>
+
+  <!-- Personal note -->
+  <div class="personal-note">
+    <p>Hey,</p>
+    <p>You commented or messaged me "STRATEGY" — which tells me you're not just scrolling. You actually want this.</p>
+    <p>But something is holding you back. Maybe it's the price. Maybe you're wondering if this is really for you. Maybe you just keep putting it off.</p>
+    <p>I've been there. This page is for you.</p>
+    <span class="sig">— Ketki</span>
+  </div>
+
+  <!-- Objections -->
+  <div class="objections">
+    <div class="section-label">Let's clear the air</div>
+    <div class="section-title">The questions no one asks out loud.</div>
+
+    <!-- Price -->
+    <div class="objection-card">
+      <div class="objection-header">
+        <span class="objection-icon">💭</span>
+        <span class="objection-q">"₹12,000 is a lot right now. I'm not sure I can justify it."</span>
+      </div>
+      <div class="objection-body">
+        <p>I hear this. And I want you to do one piece of math with me.</p>
+        <div class="math-row">
+          <div class="math-item">
+            <span class="label">Average bookkeeping retainer, US client</span>
+            <span class="value">$500/month</span>
+          </div>
+          <div class="math-item">
+            <span class="label">In rupees at today's rate</span>
+            <span class="value">₹41,000+/month</span>
+          </div>
+          <div class="math-item">
+            <span class="label">Session cost (Starter)</span>
+            <span class="value">₹12,000</span>
+          </div>
+          <div class="math-item total">
+            <span class="label">You recover it in</span>
+            <span class="value">Less than 10 days of one client</span>
+          </div>
+        </div>
+        <p>This isn't an expense. It's an investment — and it pays back from the <strong style="color:var(--amber)">first month</strong> of your first foreign client.</p>
+        <div class="highlight-box">
+          You don't need 10 clients to recover this.<br>
+          You need <strong>one.</strong> Just one.
+        </div>
+        <p>People spend ₹30,000+ on certifications that teach accounting — not how to get a single client. This session fills exactly that gap.</p>
+      </div>
+    </div>
+
+    <!-- Experience -->
+    <div class="objection-card">
+      <div class="objection-header">
+        <span class="objection-icon">🤔</span>
+        <span class="objection-q">"I don't know if I'm experienced enough for foreign clients."</span>
+      </div>
+      <div class="objection-body">
+        <p>This is the most common thing I hear — and it's the thing that kept me stuck the longest too.</p>
+        <p>Here's what foreign clients actually care about: Can you understand their industry? Do you communicate clearly? Do you show up where they're already looking?</p>
+        <div class="highlight-box">
+          They are <strong>not</strong> looking for the most experienced bookkeeper in the room.<br>
+          They're looking for someone reliable, niche-focused, and clear.
+        </div>
+        <p>You already have the skills. The session is about building the strategy to position them — your niche, your pricing, your first message. The people landing US clients right now aren't more qualified than you. They just stopped waiting.</p>
+      </div>
+    </div>
+
+    <!-- Will it work -->
+    <div class="objection-card">
+      <div class="objection-header">
+        <span class="objection-icon">🎯</span>
+        <span class="objection-q">"What if I do the session and still don't get a client?"</span>
+      </div>
+      <div class="objection-body">
+        <p>Fair. Let me tell you what you actually walk away with — not promises, but concrete things.</p>
+        <p>In the session, we build: your niche statement (written, not vague), your pricing in USD/AUD/GBP, and your first outreach message — reviewed live before you leave.</p>
+        <div class="highlight-box">
+          This isn't theory. By the end of the session,<br>
+          you have a message you can <strong>send that same evening.</strong>
+        </div>
+        <p>With the Standard plan, you also get 30 days of email support while you implement — so you're not doing it alone. The only thing that doesn't work is not starting.</p>
+      </div>
+    </div>
+
+    <!-- Procrastination -->
+    <div class="objection-card">
+      <div class="objection-header">
+        <span class="objection-icon">⏳</span>
+        <span class="objection-q">"I'll do it next month when things settle down."</span>
+      </div>
+      <div class="objection-body">
+        <p>I said this to myself for 8 months. Things never really settle — you just get more used to waiting.</p>
+        <p>Meanwhile, every month without a foreign client is a month of retainer income that didn't come in. At $500/month, that's ₹41,000 you didn't earn.</p>
+        <div class="highlight-box">
+          <strong>The cost of waiting isn't zero.</strong><br>
+          It's every month of income you could have had.
+        </div>
+        <p>There are only 8 spots open per month. I keep it limited so every session actually means something. Once they fill, they fill.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Testimonial -->
+  <div class="testimonial-section">
+    <div class="section-label">From someone who was where you are</div>
+    <div class="section-title">They thought about it too.</div>
+    <div class="testimonial-card">
+      <p class="testimonial-text">
+        "The experience has been a <strong>complete mindset shift</strong> for me. The most impactful takeaway was learning how to strategically pitch to US clients — not by taking a generic approach, but by narrowing down to a specific industry. That 'niche-first, scale-gradually' strategy completely changed how I view client acquisition. The guidance was structured, practical, and <strong>immediately applicable.</strong> I'd confidently rate this a 9/10 and highly recommend it to any professional looking to break into or scale with US clients."
+      </p>
+      <div class="testimonial-meta">
+        <div class="testimonial-avatar">A</div>
+        <div class="testimonial-name">
+          <strong>Session participant</strong>
+          Accountant, India
+        </div>
+        <div class="rating">★★★★★</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- What you get -->
+  <div class="what-you-get">
+    <div class="section-label">Everything included</div>
+    <div class="section-title">You leave with tools, not just ideas.</div>
+    <div class="deliverables">
+      <div class="deliverable-item">
+        <div class="deliverable-icon">✍️</div>
+        <div class="deliverable-text">
+          <strong>Outreach Templates</strong>
+          3 cold messages for LinkedIn, email & referral — reviewed live
+        </div>
+      </div>
+      <div class="deliverable-item">
+        <div class="deliverable-icon">₹</div>
+        <div class="deliverable-text">
+          <strong>Pricing Calculator</strong>
+          Your USD/AUD/GBP price, calculated from your costs
+        </div>
+      </div>
+      <div class="deliverable-item">
+        <div class="deliverable-icon">⚙️</div>
+        <div class="deliverable-text">
+          <strong>AI Tool Stack</strong>
+          Every tool used at Arrow Ledgers — saves 15 hrs/week
+        </div>
+      </div>
+      <div class="deliverable-item">
+        <div class="deliverable-icon">✅</div>
+        <div class="deliverable-text">
+          <strong>30-Day Checklist</strong>
+          Your personalised next steps — matched to your situation
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-section">
+    <p class="cta-eyebrow">Only 8 spots per month</p>
+    <div class="spots-badge">🟡 Spots still available this month</div>
+    <h2>Ready to stop thinking<br>and <em>start building?</em></h2>
+    <p class="cta-sub">Starting from ₹12,000 — recovered with your very first client.</p>
+    <a href="https://calendly.com/work-arrowledgers/how-to-land-scale-global-accounting-clients" class="cta-btn">Book Your Session →</a>
+    <p class="cta-note">Questions? WhatsApp Ketki directly — <a href="https://wa.me/919512366633">+91-95123 66633</a></p>
+  </div>
+
+  <footer>
+    <p>CA Ketki K. Lakdawala · Founder, <a href="https://www.arrowledgers.com">Arrow Ledgers</a></p>
+    <p style="margin-top:6px">Built for accountants ready to bill in dollars.</p>
+  </footer>
+
+</div>
+</body>
+</html>
